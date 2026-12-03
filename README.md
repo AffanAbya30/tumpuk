@@ -1,5 +1,9 @@
 # Tumpuk
 
+![C++17](https://img.shields.io/badge/C%2B%2B-17-blue) ![OpenGL](https://img.shields.io/badge/OpenGL-render-5586A4) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
+
+**[⬇️ Unduh versi terbaru](https://github.com/AffanAbya30/tumpuk/releases/latest)**
+
 Tumpuk adalah gim arkade 3D untuk PC yang dikembangkan sebagai proyek akhir mata kuliah Komputer Grafis. Kami memilih mekanik menyusun balok karena aturannya mudah dipahami dan memberi ruang untuk menerapkan materi yang telah dipelajari, seperti pemodelan 3D, transformasi, proyeksi ortografik, animasi, dan interaksi pengguna.
 
 Jatuhkan balok saat sejajar dengan balok di bawahnya. Jika penempatannya sedikit meleset, bagian yang tidak bertumpuk akan terpotong dan jatuh. Bagian yang tersisa menjadi pijakan untuk balok berikutnya. Permainan berakhir saat kedua balok sama sekali tidak bertumpuk.
@@ -16,6 +20,7 @@ Jatuhkan balok saat sejajar dengan balok di bawahnya. Jika penempatannya sedikit
 - [Struktur Proyek](#struktur-proyek)
 - [Penerapan Komputer Grafis](#penerapan-komputer-grafis)
 - [Desain Antarmuka](#desain-antarmuka)
+- [Troubleshooting](#troubleshooting)
 - [Kredit](#kredit)
 - [Lisensi](#lisensi)
 
@@ -23,7 +28,7 @@ Jatuhkan balok saat sejajar dengan balok di bawahnya. Jika penempatannya sedikit
 
 Tumpuk tidak memerlukan installer. Cukup unduh, ekstrak, lalu jalankan.
 
-1. Unduh `Tumpuk-Windows-x64.zip` dari halaman **Releases** repository ini.
+1. Unduh `Tumpuk-Windows-x64.zip` dari halaman [Releases](https://github.com/AffanAbya30/tumpuk/releases/latest).
 2. Ekstrak ZIP ke folder mana saja, misalnya `Documents\Tumpuk`.
 3. Jalankan `Tumpuk.exe`.
 4. Jika muncul peringatan **Windows protected your PC** (SmartScreen), klik **More info** lalu **Run anyway**. Peringatan ini muncul karena executable tidak ditandatangani secara digital.
@@ -101,6 +106,15 @@ Tumpuk ditulis dalam C++17 dan OpenGL, dengan backend Win32 untuk Windows dan Fr
 ## Desain Antarmuka
 
 Menu utama menempatkan judul dan tombol di kiri, serta menara isometrik di kanan. Menara itu berangkat dari bentuk logo tiga lapis, lalu mendemonstrasikan mekanik pemotongan balok yang digunakan di arena. Font Outfit, palet mint dan lavender, serta tombol bersudut 90° menyatukan tampilan menu, Kredit, arena, jeda, dan hasil.
+
+## Troubleshooting
+
+| Masalah | Solusi |
+|---|---|
+| Muncul peringatan SmartScreen | Klik **More info** lalu **Run anyway**. |
+| Jendela hitam atau gim langsung tertutup | Perbarui driver kartu grafis agar mendukung OpenGL. |
+| `Build-Windows.bat` menampilkan "Kompiler C++ Visual Studio tidak ditemukan" | Pasang workload **Desktop development with C++** (MSVC x64 dan Windows SDK) lewat Visual Studio Installer. |
+| CMake di Linux gagal menemukan GLUT | Pasang paket pengembangan FreeGLUT, misalnya `sudo apt install freeglut3-dev` di Ubuntu/Debian. |
 
 ## Kredit
 
