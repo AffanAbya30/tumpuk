@@ -48,7 +48,21 @@ Untuk menghapus gim, cukup hapus folder tersebut.
 | R atau klik Coba lagi | Mulai ulang setelah permainan selesai |
 | C atau klik Kredit dari menu utama | Lihat anggota kelompok |
 
-Balok bergerak bergantian pada sumbu X dan Z. Penempatan yang cukup dekat dengan pusat akan terkunci pas. Beberapa penempatan pas berturut-turut menghasilkan combo, dan balok bergerak semakin cepat seiring kenaikan skor.
+Balok bergerak bolak-balik, bergantian pada sumbu X dan Z. Tujuannya menyusun menara setinggi mungkin.
+
+### Aturan dan Mekanik
+
+| Mekanik | Penjelasan |
+|---|---|
+| **Skor** | Setiap balok yang berhasil ditumpuk menambah skor sebanyak 1. |
+| **Terpotong** | Jika balok meleset, bagian yang tidak bertumpuk terpotong dan jatuh. Balok berikutnya memakai ukuran yang tersisa, jadi pijakan makin sempit. |
+| **Perfect** | Jika balok dijatuhkan cukup dekat dengan tengah balok di bawahnya (selisih sekitar 12% dari lebar balok), posisinya otomatis dipaskan dan tidak ada bagian yang terpotong. |
+| **Combo** | Setiap Perfect berturut-turut menambah combo. Mulai combo 2, layar menampilkan penanda seperti `x3`. Combo kembali ke 0 begitu balok terpotong. |
+| **Kecepatan** | Balok bergerak makin cepat seiring kenaikan skor, sampai batas kecepatan maksimum. |
+| **Game over** | Permainan berakhir jika balok sama sekali tidak bertumpuk dengan balok di bawahnya. |
+| **Rekor** | Skor tertinggi disimpan otomatis dan ditampilkan di menu utama. Layar hasil juga menampilkan combo terbaik pada permainan tersebut. |
+
+**Tips:** kejar Perfect sedini mungkin. Selama balok masih lebar, Perfect lebih mudah didapat, dan ukuran balok tetap terjaga untuk tahap yang lebih cepat.
 
 ## Menjalankan Gim
 
