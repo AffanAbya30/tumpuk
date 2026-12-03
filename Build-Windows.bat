@@ -16,7 +16,8 @@ if errorlevel 1 goto failed
 if not exist "build" mkdir "build"
 if not exist "dist\Tumpuk" mkdir "dist\Tumpuk"
 cl /nologo /std:c++17 /O2 /EHsc /MT /W4 /utf-8 /DNOMINMAX /DUNICODE /D_UNICODE ^
-  /Fo"build/" /Fe"dist\Tumpuk\Tumpuk.exe" "src\app.cpp" "src\main_win32.cpp" ^
+  /Fo"build/" /Fe"dist\Tumpuk\Tumpuk.exe" "src\app\app.cpp" "src\app\screens.cpp" ^
+  "src\data\credits.cpp" "src\data\score_store.cpp" "src\render\renderer.cpp" "src\platform\main_win32.cpp" ^
   /link /SUBSYSTEM:WINDOWS opengl32.lib gdi32.lib user32.lib
 if errorlevel 1 goto failed
 if not exist "dist\Tumpuk\credits.txt" copy /y "credits.txt" "dist\Tumpuk\credits.txt" >nul

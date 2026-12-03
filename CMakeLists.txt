@@ -11,10 +11,22 @@ option(TUMPUK_FREEGLUT "Use the freeglut window backend" ${DEFAULT_FREEGLUT})
 find_package(OpenGL REQUIRED)
 if(TUMPUK_FREEGLUT)
     find_package(GLUT REQUIRED)
-    add_executable(Tumpuk src/app.cpp src/main_freeglut.cpp)
+    add_executable(Tumpuk
+        src/app/app.cpp
+        src/app/screens.cpp
+        src/data/credits.cpp
+        src/data/score_store.cpp
+        src/render/renderer.cpp
+        src/platform/main_freeglut.cpp)
     target_link_libraries(Tumpuk PRIVATE OpenGL::GL GLUT::GLUT)
 elseif(WIN32)
-    add_executable(Tumpuk WIN32 src/app.cpp src/main_win32.cpp)
+    add_executable(Tumpuk WIN32
+        src/app/app.cpp
+        src/app/screens.cpp
+        src/data/credits.cpp
+        src/data/score_store.cpp
+        src/render/renderer.cpp
+        src/platform/main_win32.cpp)
     target_link_libraries(Tumpuk PRIVATE OpenGL::GL user32 gdi32)
     if(MINGW)
         target_link_options(Tumpuk PRIVATE -municode -static -static-libgcc -static-libstdc++)

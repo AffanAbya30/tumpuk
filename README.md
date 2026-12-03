@@ -97,11 +97,11 @@ cmake --build build-glut
 ```text
 tumpuk/
 ├── src/
-│   ├── game.hpp           # aturan permainan dan logika potong balok
-│   ├── app.cpp / app.hpp  # render OpenGL dan antarmuka
-│   ├── main_win32.cpp     # backend jendela Windows
-│   ├── main_freeglut.cpp  # backend jendela Linux (FreeGLUT)
-│   └── *_font_atlas.inc   # atlas font hasil tools/make_font.py
+│   ├── app/               # orkestrasi aplikasi, input, dan tampilan layar
+│   ├── core/              # aturan simulasi dan konfigurasi bersama
+│   ├── data/              # pemuatan kredit dan penyimpanan skor
+│   ├── platform/          # backend jendela dan abstraksi API OpenGL
+│   └── render/            # renderer OpenGL dan assets font
 ├── tools/make_font.py     # pembuat atlas font
 ├── preview/               # tangkapan layar untuk README
 ├── Build-Windows.bat      # skrip build Windows
@@ -119,7 +119,7 @@ tumpuk/
 | Transformasi dan animasi | Potongan bergerak jatuh sambil berputar. Permukaan lantai menjadi batas visual, sehingga bagian potongan yang sudah melewatinya tidak lagi terlihat. |
 | Interaksi | Keyboard dan mouse mengontrol permainan. Tampilan menjaga rasio 16:9 saat ukuran jendela berubah dan menyesuaikan koordinat klik dengan area gambar. |
 
-Tumpuk ditulis dalam C++17 dan OpenGL, dengan backend Win32 untuk Windows dan FreeGLUT untuk Linux. Aturan permainan ada di `src/game.hpp`, sedangkan render dan antarmuka ada di `src/app.cpp`.
+Tumpuk ditulis dalam C++17 dan OpenGL, dengan backend Win32 untuk Windows dan FreeGLUT untuk Linux. Kode dikelompokkan di bawah `src/` berdasarkan peran: `core/` untuk aturan permainan, `app/` untuk alur dan layar, `render/` untuk grafis, `data/` untuk berkas pengguna, dan `platform/` untuk integrasi jendela/OS.
 
 ## Desain Antarmuka
 

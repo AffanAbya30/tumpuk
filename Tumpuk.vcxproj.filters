@@ -1,15 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source Files"><UniqueIdentifier>{21482447-A583-421D-A565-4B1A75059287}</UniqueIdentifier></Filter>
-    <Filter Include="Header Files"><UniqueIdentifier>{3FC77BD6-A625-4FC6-8A9C-1F0559D8C5AB}</UniqueIdentifier></Filter>
+    <Filter Include="App"><UniqueIdentifier>{AE40DF0D-4603-44E8-A4AB-0A97BF09566D}</UniqueIdentifier></Filter>
+    <Filter Include="Core"><UniqueIdentifier>{868D5C69-6069-4496-A9E0-4F364F9A077C}</UniqueIdentifier></Filter>
+    <Filter Include="Data"><UniqueIdentifier>{9A9F883F-3C2A-4E5B-A66C-1422357BA686}</UniqueIdentifier></Filter>
+    <Filter Include="Platform"><UniqueIdentifier>{A1E79A42-AE74-42B9-B16C-C7195043D3DF}</UniqueIdentifier></Filter>
+    <Filter Include="Render"><UniqueIdentifier>{B7A02AF1-2045-4850-A3AD-E485B355D7A5}</UniqueIdentifier></Filter>
+    <Filter Include="Render\Assets"><UniqueIdentifier>{84F2C031-238E-4E95-BA2B-35B245D9E1E3}</UniqueIdentifier></Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\app.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="src\main_win32.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClInclude Include="src\app.hpp"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="src\game.hpp"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="src\gl_api.hpp"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="src\runtime_paths.hpp"><Filter>Header Files</Filter></ClInclude>
+    <ClCompile Include="src\app\app.cpp"><Filter>App</Filter></ClCompile>
+    <ClCompile Include="src\app\screens.cpp"><Filter>App</Filter></ClCompile>
+    <ClCompile Include="src\data\credits.cpp"><Filter>Data</Filter></ClCompile>
+    <ClCompile Include="src\data\score_store.cpp"><Filter>Data</Filter></ClCompile>
+    <ClCompile Include="src\render\renderer.cpp"><Filter>Render</Filter></ClCompile>
+    <ClCompile Include="src\platform\main_win32.cpp"><Filter>Platform</Filter></ClCompile>
+    <ClInclude Include="src\app\app.hpp"><Filter>App</Filter></ClInclude>
+    <ClInclude Include="src\core\game.hpp"><Filter>Core</Filter></ClInclude>
+    <ClInclude Include="src\core\config.hpp"><Filter>Core</Filter></ClInclude>
+    <ClInclude Include="src\data\credits.hpp"><Filter>Data</Filter></ClInclude>
+    <ClInclude Include="src\data\score_store.hpp"><Filter>Data</Filter></ClInclude>
+    <ClInclude Include="src\render\renderer.hpp"><Filter>Render</Filter></ClInclude>
+    <ClInclude Include="src\platform\gl_api.hpp"><Filter>Platform</Filter></ClInclude>
+    <ClInclude Include="src\platform\runtime_paths.hpp"><Filter>Platform</Filter></ClInclude>
+    <None Include="src\render\assets\font_atlas.inc"><Filter>Render\Assets</Filter></None>
+    <None Include="src\render\assets\home_font_atlas.inc"><Filter>Render\Assets</Filter></None>
   </ItemGroup>
 </Project>

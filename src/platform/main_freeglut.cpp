@@ -1,5 +1,6 @@
-#include "app.hpp"
+#include "../app/app.hpp"
 #include "runtime_paths.hpp"
+#include "../data/score_store.hpp"
 #include <GL/freeglut.h>
 #include <chrono>
 
@@ -40,7 +41,7 @@ int main(int argc,char** argv) {
     glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE,GLUT_ACTION_GLUTMAINLOOP_RETURNS);
     glutIgnoreKeyRepeat(1);
     const auto folder=executableFolder();
-    tumpuk::App game(folder/"credits.txt",tumpuk::scoreLocation(folder));
+    tumpuk::App game(folder/"credits.txt",tumpuk::data::scoreLocation(folder));
     app=&game;
     game.initGraphics();
     game.resize(w,w*9/16);

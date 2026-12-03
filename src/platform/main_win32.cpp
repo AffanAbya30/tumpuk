@@ -1,7 +1,8 @@
 #ifdef _WIN32
-#include "app.hpp"
+#include "../app/app.hpp"
 #include "gl_api.hpp"
 #include "runtime_paths.hpp"
+#include "../data/score_store.hpp"
 #include <windowsx.h>
 #include <chrono>
 #include <exception>
@@ -97,7 +98,7 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,PWSTR,int show) {
         if(!win.gl||!wglMakeCurrent(win.dc,win.gl)) return error(L"Konteks OpenGL gagal dibuat.");
 
         const auto folder=executableFolder();
-        tumpuk::App game(folder/"credits.txt",tumpuk::scoreLocation(folder));
+        tumpuk::App game(folder/"credits.txt",tumpuk::data::scoreLocation(folder));
         game.initGraphics();
         app=&game;
         RECT client{};

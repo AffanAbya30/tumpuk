@@ -1,11 +1,12 @@
 #pragma once
-#include "game.hpp"
+#include "../core/config.hpp"
+#include "../core/game.hpp"
+#include "../data/credits.hpp"
 #include <filesystem>
 #include <string>
 #include <vector>
 
 namespace tumpuk {
-inline constexpr float screenW = 1280, screenH = 720;
 enum class Screen { Menu, Playing, Pause, Result, Credits };
 
 struct Viewport {
@@ -28,7 +29,6 @@ public:
     int highScore() const { return best_; }
 
 private:
-    struct Person { std::string name, nim; };
     enum class Action { Play, Credits, Exit, Resume, Pause, Home, Retry, Previous, Next };
     struct Button { float x, y, w, h; Action action; };
     void action(Action action);
@@ -36,6 +36,7 @@ private:
     void drop();
     void resetPreview();
     void updatePreview(float dt);
+    void renderScreen();
     void menu();
     void gameplay();
     void landingFeedback();
@@ -44,11 +45,8 @@ private:
     void credits();
     void button(float x, float y, float w, float h, Action action,
                 const std::string& label, bool primary = false, const std::string& hotkey = {});
-    void loadCredits();
-    void saveBest() const;
-
     std::filesystem::path creditsFile_, scoreFile_;
-    std::vector<Person> people_;
+    std::vector<CreditsPerson> people_;
     std::vector<Button> buttons_;
     std::size_t creditsPage_ = 0;
     Screen screen_ = Screen::Menu;
@@ -61,5 +59,4 @@ private:
     Viewport viewport_{0,0,1280,720};
 };
 
-std::filesystem::path scoreLocation(const std::filesystem::path& exeFolder);
 }
