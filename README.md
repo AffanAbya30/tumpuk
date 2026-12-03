@@ -8,6 +8,10 @@ Tumpuk adalah gim arkade 3D untuk PC yang dikembangkan sebagai proyek akhir mata
 
 Jatuhkan balok saat sejajar dengan balok di bawahnya. Jika penempatannya sedikit meleset, bagian yang tidak bertumpuk akan terpotong dan jatuh. Bagian yang tersisa menjadi pijakan untuk balok berikutnya. Permainan berakhir saat kedua balok sama sekali tidak bertumpuk.
 
+![Gameplay Tumpuk](preview/gameplay.gif)
+
+*Video lengkap: [preview/trimmedvideo.mp4](preview/trimmedvideo.mp4)*
+
 ![Menu utama](preview/menu.png)
 
 ![Permainan](preview/play.png)
