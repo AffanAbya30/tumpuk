@@ -12,9 +12,9 @@ Jatuhkan balok saat sejajar dengan balok di bawahnya. Jika penempatannya sedikit
 
 *Video lengkap: [preview/trimmedvideo.mp4](preview/trimmedvideo.mp4)*
 
-![Menu utama](preview/menu.png)
+![Menu utama](preview/menu.jpeg)
 
-![Permainan](preview/play.png)
+![Permainan](preview/play.jpeg)
 
 ## Daftar Isi
 
@@ -143,7 +143,7 @@ Nama tim: Ketuanya Ijal ajah
 - Affan Abyarahman
 - Neval Pradipta Harimurti
 
-![Kredit](preview/credits.png)
+![Kredit](preview/credits.jpeg)
 
 ## Lisensi
 
