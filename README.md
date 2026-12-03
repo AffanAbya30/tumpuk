@@ -4,7 +4,33 @@ Tumpuk adalah gim arkade 3D untuk PC yang dikembangkan sebagai proyek akhir mata
 
 Jatuhkan balok saat sejajar dengan balok di bawahnya. Jika penempatannya sedikit meleset, bagian yang tidak bertumpuk akan terpotong dan jatuh. Bagian yang tersisa menjadi pijakan untuk balok berikutnya. Permainan berakhir saat kedua balok sama sekali tidak bertumpuk.
 
-<img width="1888" height="1111" alt="261123_07h50m59s_screenshot" src="https://github.com/user-attachments/assets/f7a27a66-37fd-4fc9-8988-7d71b28609b8" />
+![Menu utama](preview/menu.png)
+
+![Permainan](preview/play.png)
+
+## Daftar Isi
+
+- [Instalasi](#instalasi)
+- [Cara Main](#cara-main)
+- [Menjalankan Gim](#menjalankan-gim)
+- [Struktur Proyek](#struktur-proyek)
+- [Penerapan Komputer Grafis](#penerapan-komputer-grafis)
+- [Desain Antarmuka](#desain-antarmuka)
+- [Kredit](#kredit)
+- [Lisensi](#lisensi)
+
+## Instalasi
+
+Tumpuk tidak memerlukan installer. Cukup unduh, ekstrak, lalu jalankan.
+
+1. Unduh `Tumpuk-Windows-x64.zip` dari halaman **Releases** repository ini.
+2. Ekstrak ZIP ke folder mana saja, misalnya `Documents\Tumpuk`.
+3. Jalankan `Tumpuk.exe`.
+4. Jika muncul peringatan **Windows protected your PC** (SmartScreen), klik **More info** lalu **Run anyway**. Peringatan ini muncul karena executable tidak ditandatangani secara digital.
+
+Persyaratan: Windows 10/11 64-bit dengan kartu grafis yang mendukung OpenGL. Pastikan `credits.txt` dan `LICENSE-fonts.txt` tetap berada di folder yang sama dengan `Tumpuk.exe`.
+
+Untuk menghapus gim, cukup hapus folder tersebut.
 
 ## Cara Main
 
@@ -26,20 +52,39 @@ Balok bergerak bergantian pada sumbu X dan Z. Penempatan yang cukup dekat dengan
 Untuk melakukan build dari kode sumber, siapkan Visual Studio 2022 dengan workload Desktop development with C++, termasuk MSVC x64 dan Windows SDK.
 
 1. Clone repository atau ekstrak ZIP ke satu folder.
-2. Jalankan Build-Windows.bat.
-3. Buka dist\Tumpuk\Tumpuk.exe setelah build berhasil.
+2. Jalankan `Build-Windows.bat`.
+3. Buka `dist\Tumpuk\Tumpuk.exe` setelah build berhasil.
 
-Alternatifnya, buka Tumpuk.sln di Visual Studio, pilih konfigurasi Release dan x64, lalu pilih Build > Build Solution. Executable akan tersedia di dist\Release\Tumpuk.exe.
+Alternatifnya, buka `Tumpuk.sln` di Visual Studio, pilih konfigurasi Release dan x64, lalu pilih Build > Build Solution. Executable akan tersedia di `dist\Release\Tumpuk.exe`.
 
-Untuk membagikan build Windows, sertakan Tumpuk.exe, credits.txt, dan LICENSE-fonts.txt dalam satu folder. Pemain dapat menjalankan build tersebut secara offline tanpa memasang Visual Studio, GLEW, atau FreeGLUT.
+Untuk membagikan build Windows, sertakan `Tumpuk.exe`, `credits.txt`, dan `LICENSE-fonts.txt` dalam satu folder. Pemain dapat menjalankan build tersebut secara offline tanpa memasang Visual Studio, GLEW, atau FreeGLUT.
 
 ### Linux
 
 Siapkan compiler yang mendukung C++17, CMake, alat build seperti Make atau Ninja, serta paket pengembangan OpenGL dan FreeGLUT. Jalankan dari folder proyek:
 
+```bash
 cmake -S . -B build-glut -DTUMPUK_FREEGLUT=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build-glut
 ./build-glut/Tumpuk
+```
+
+## Struktur Proyek
+
+```text
+tumpuk/
+├── src/
+│   ├── game.hpp           # aturan permainan dan logika potong balok
+│   ├── app.cpp / app.hpp  # render OpenGL dan antarmuka
+│   ├── main_win32.cpp     # backend jendela Windows
+│   ├── main_freeglut.cpp  # backend jendela Linux (FreeGLUT)
+│   └── *_font_atlas.inc   # atlas font hasil tools/make_font.py
+├── tools/make_font.py     # pembuat atlas font
+├── preview/               # tangkapan layar untuk README
+├── Build-Windows.bat      # skrip build Windows
+├── Tumpuk.sln             # solusi Visual Studio
+└── CMakeLists.txt         # build Linux
+```
 
 ## Penerapan Komputer Grafis
 
@@ -51,7 +96,7 @@ cmake --build build-glut
 | Transformasi dan animasi | Potongan bergerak jatuh sambil berputar. Permukaan lantai menjadi batas visual, sehingga bagian potongan yang sudah melewatinya tidak lagi terlihat. |
 | Interaksi | Keyboard dan mouse mengontrol permainan. Tampilan menjaga rasio 16:9 saat ukuran jendela berubah dan menyesuaikan koordinat klik dengan area gambar. |
 
-Tumpuk ditulis dalam C++17 dan OpenGL, dengan backend Win32 untuk Windows dan FreeGLUT untuk Linux. Aturan permainan ada di src/game.hpp, sedangkan render dan antarmuka ada di src/app.cpp.
+Tumpuk ditulis dalam C++17 dan OpenGL, dengan backend Win32 untuk Windows dan FreeGLUT untuk Linux. Aturan permainan ada di `src/game.hpp`, sedangkan render dan antarmuka ada di `src/app.cpp`.
 
 ## Desain Antarmuka
 
@@ -65,3 +110,9 @@ Nama tim: Ketuanya Ijal ajah
 - Ozora Nathalnael Purba
 - Affan Abyarahman
 - Neval Pradipta Harimurti
+
+![Kredit](preview/credits.png)
+
+## Lisensi
+
+Font Outfit digunakan di bawah SIL Open Font License 1.1. Lihat `LICENSE-fonts.txt`.
